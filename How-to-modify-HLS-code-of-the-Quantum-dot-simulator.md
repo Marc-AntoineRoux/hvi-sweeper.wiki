@@ -15,7 +15,7 @@ Table of contents
 
 ## HLS
 
-The HLS code for the Quantum dot simulator consists of one C++ file and its header file. A test bench is also available for simulation. The C++ code was translated from its [Python version](https://github.com/Marc-AntoineRoux/quantum-dot-emulator/blob/main/coulomb_blockade.py). To optimize the HLS design, the Python code was rewritten into [one single function](https://github.com/Marc-AntoineRoux/quantum-dot-emulator/blob/main/Python-QdotSimulator_1fx_CmConstant.py) that is emulated by the C++ code. The Python code also generates data file used as stimulus for the test bench when simulating the design.
+The HLS code for the Quantum dot simulator consists of one C++ file and its header file. A test bench is also available for simulation. The C++ code was translated from its [Python version](https://github.com/Marc-AntoineRoux/quantum-dot-emulator/blob/main/coulomb_blockade.py). To optimize the HLS design, the Python code was rewritten into [one single function](https://github.com/Marc-AntoineRoux/hvi-sweeper/blob/main/Sweeper/PathWave_FPGA_firmwares/M3100A_QD_emulator/1-DC-Sweep/Python/Python-QdotSimulator_1fx_CmConstant.py) that is emulated by the C++ code. The Python code also generates data file used as stimulus for the test bench when simulating the design. The project files are available [here](https://github.com/Marc-AntoineRoux/hvi-sweeper/tree/main/Sweeper/PathWave_FPGA_firmwares/M3100A_QD_emulator/1-DC-Sweep/HLS/2018.3) but note that the absolute paths of the files will be different.
 
 The design takes 2 voltages as inputs (from 2 AWG channels), together with Cm, the capacitance between the dots set using an HVI memory port. These 3 inputs are the only elements that can be varied in real-time when the quantum dot emulator is running.
 
@@ -25,7 +25,7 @@ The header file contains the emulator parameters that are set as constants. Thes
 
 <img width="875" height="615" alt="image" src="https://github.com/user-attachments/assets/a51f7045-25b5-4484-95fa-4245dabba743" />
 
-For more information on how to design and simulate with HLS, please check the Xilinx [HLS user guide](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2018_3/ug902-vivado-high-level-synthesis.pdf) and [Tutorials manual](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2018_3/ug871-vivado-high-level-synthesis-tutorial.pdf).
+For more information on how to design and simulate with HLS, please check the Xilinx [HLS user guide](https://docs.amd.com/v/u/2018.3-English/ug902-vivado-high-level-synthesis) and [Tutorials manual](https://docs.amd.com/v/u/2018.3-English/ug871-vivado-high-level-synthesis-tutorial).
 
 Once the source code modifications have been made and simulated, the next step is to synthesize the design by clicking on the green triangle on the figure below.
 
@@ -35,7 +35,7 @@ The synthesis report shows an initial estimation of the FPGA resources required 
 
 <img width="569" height="825" alt="image" src="https://github.com/user-attachments/assets/e6c24724-7361-4029-843b-5372325e88e7" />
 
-This report helps deciding if our design needs more optimization. Xilinx HLS contains various preloaded optimization directives such as the ones used in our design and shown below (lines 13 and 14) to implement a pipeline (parallelization) and force resource sharing for multiplication operation. More information on these optimization directives can be found in the [HLS user guide](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2018_3/ug902-vivado-high-level-synthesis.pdf).
+This report helps deciding if our design needs more optimization. Xilinx HLS contains various preloaded optimization directives such as the ones used in our design and shown below (lines 13 and 14) to implement a pipeline (parallelization) and force resource sharing for multiplication operation. More information on these optimization directives can be found in the [HLS user guide](https://docs.amd.com/v/u/2018.3-English/ug902-vivado-high-level-synthesis).
 
 <img width="529" height="216" alt="image" src="https://github.com/user-attachments/assets/5858b3df-58cd-47fd-b0b7-95af7f0e0047" />
 
@@ -52,7 +52,7 @@ The Console tab at the bottom of the page should display _"Finished export RTL."
 
 ## Vivado
 
-Next step is opening the [Vivado project](https://gitlab.gegi.usherbrooke.ca/projetiq-pioro-tetrault/quantum-dot-projects/quantum-dot-simulator/-/tree/master/1-DC-Sweep/Vivado). This project contains one VHDL file, which acts as the top module and where the Quantum-dot-Simulator IP is instantiated.
+Next step is opening the [Vivado project](https://github.com/Marc-AntoineRoux/hvi-sweeper/tree/main/Sweeper/PathWave_FPGA_firmwares/M3100A_QD_emulator/1-DC-Sweep/Vivado/2018.3). This project contains one VHDL file, which acts as the top module and where the Quantum-dot-Simulator IP is instantiated.
 
 <img width="686" height="303" alt="image" src="https://github.com/user-attachments/assets/d33b0f14-b6ba-4745-b02d-5325685610c9" />
 
@@ -101,11 +101,11 @@ With the IP already embedded in Top.vhd, it now appears as its submodule, in the
 
 ## PathWave FPGA
 
-We can now move to Keysight PathWave FPGA to add the Vivado design before launching the bitstream generation. Double-click on the **.kfdk** [PathWave FPGA project](https://gitlab.gegi.usherbrooke.ca/projetiq-pioro-tetrault/quantum-dot-projects/quantum-dot-simulator/-/tree/master/1-DC-Sweep/PathWave/02.01.02). The Vivado project can be added as an external block and then connected to PathWave FPGA native blocks.
+We can now move to Keysight PathWave FPGA to add the Vivado design before launching the bitstream generation. Double-click on the **.kfdk** [PathWave FPGA project](https://github.com/Marc-AntoineRoux/hvi-sweeper/tree/main/Sweeper/PathWave_FPGA_firmwares/M3100A_QD_emulator/SD1%20030408). The Vivado project can be added as an external block and then connected to PathWave FPGA native blocks.
 
 <img width="535" height="145" alt="image" src="https://github.com/user-attachments/assets/630d616d-313f-4159-a104-352f4de62f90" />
 
-After clicking on Add external block, go ahead and select the **.xpr** [Vivado project](https://gitlab.gegi.usherbrooke.ca/projetiq-pioro-tetrault/quantum-dot-projects/quantum-dot-simulator/-/tree/master/1-DC-Sweep/Vivado) file and click on _Open_.
+After clicking on Add external block, go ahead and select the **.xpr** [Vivado project](https://github.com/Marc-AntoineRoux/hvi-sweeper/tree/main/Sweeper/PathWave_FPGA_firmwares/M3100A_QD_emulator/1-DC-Sweep/Vivado/2018.3) file and click on _Open_.
 
 <img width="735" height="440" alt="image" src="https://github.com/user-attachments/assets/9bf1d5b6-052e-4e77-a6e5-f14f20a85197" />
 
